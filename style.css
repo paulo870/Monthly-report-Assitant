@@ -1,35 +1,23 @@
-/* =====================================================
-   MONTHLY REPORT ASSISTANT
-   ACADEMIA POLIGLOTA
-   ===================================================== */
-
-
 :root {
 
     --primary: #14566c;
-
     --primary-dark: #103d4c;
 
     --background: #f3f6f8;
-
     --white: #ffffff;
 
     --text: #263746;
-
     --muted: #82909c;
 
     --border: #e3e9ed;
 
     --success: #16865b;
-
     --success-bg: #e9f6ef;
 
     --warning: #c58b2a;
-
     --warning-bg: #fff6e5;
 
     --danger: #c64b4b;
-
     --danger-bg: #fff0f0;
 
 }
@@ -59,16 +47,13 @@ body {
 }
 
 
-/* =====================================================
-   HEADER
-   ===================================================== */
-
+/* HEADER */
 
 .topbar {
 
     height: 82px;
 
-    background: var(--white);
+    background: white;
 
     border-bottom: 1px solid var(--border);
 
@@ -151,10 +136,7 @@ body {
 
 
 
-/* =====================================================
-   MAIN
-   ===================================================== */
-
+/* MAIN */
 
 .container {
 
@@ -250,14 +232,11 @@ body {
 
 
 
-/* =====================================================
-   PANELS
-   ===================================================== */
-
+/* PANELS */
 
 .panel {
 
-    background: var(--white);
+    background: white;
 
     border: 1px solid var(--border);
 
@@ -351,10 +330,7 @@ body {
 
 
 
-/* =====================================================
-   FORMS
-   ===================================================== */
-
+/* FORMS */
 
 .form-grid {
 
@@ -427,9 +403,18 @@ textarea:focus {
 
 textarea {
 
-    min-height: 105px;
+    min-height: 110px;
 
     resize: vertical;
+
+}
+
+
+.main-input {
+
+    min-height: 230px;
+
+    line-height: 1.8;
 
 }
 
@@ -447,13 +432,16 @@ textarea {
 }
 
 
+
+/* NOTES */
+
 .privacy-note {
 
     background: #edf5f7;
 
     border-left: 3px solid var(--primary);
 
-    padding: 14px;
+    padding: 16px;
 
     font-size: 12px;
 
@@ -461,14 +449,20 @@ textarea {
 
     border-radius: 4px;
 
+    margin-bottom: 22px;
+
+}
+
+
+.privacy-note p {
+
+    margin-top: 5px;
+
 }
 
 
 
-/* =====================================================
-   BUTTONS
-   ===================================================== */
-
+/* BUTTONS */
 
 .primary-button {
 
@@ -502,23 +496,24 @@ textarea {
 }
 
 
-.primary-button span {
+.analyse-button {
 
-    margin-left: 20px;
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-top: 10px;
 
 }
 
 
 .generate-button {
 
-    background: #16865b;
-
-}
-
-
-.generate-button:hover {
-
-    background: #106c49;
+    background: var(--success);
 
 }
 
@@ -545,32 +540,90 @@ textarea {
 
 
 
-/* =====================================================
-   ANALYSIS
-   ===================================================== */
+/* LOADING */
 
+.loading {
 
-.hidden {
+    display: flex;
 
-    display: none;
+    align-items: center;
 
-}
-
-
-.analysis-results {
+    gap: 15px;
 
     margin-top: 25px;
 
+    padding: 18px;
+
+    background: #f3f8fa;
+
+    border-radius: 7px;
+
 }
 
 
-.analysis-summary {
+.loading strong {
 
-    background: #f4f8fa;
+    font-size: 13px;
 
-    padding: 22px;
+}
 
-    border-radius: 8px;
+
+.loading p {
+
+    font-size: 11px;
+
+    color: var(--muted);
+
+}
+
+
+.loader {
+
+    width: 28px;
+
+    height: 28px;
+
+    border: 3px solid #dce9ed;
+
+    border-top-color: var(--primary);
+
+    border-radius: 50%;
+
+    animation: spin .8s linear infinite;
+
+}
+
+
+@keyframes spin {
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+
+
+/* RESULTS */
+
+.hidden {
+
+    display: none !important;
+
+}
+
+
+.assessment-card {
+
+    padding: 24px;
+
+    border-radius: 9px;
+
+    background: var(--success-bg);
+
+    border: 1px solid #d5ebde;
 
     display: flex;
 
@@ -581,9 +634,26 @@ textarea {
 }
 
 
-.summary-label {
+.assessment-card.minor {
 
-    color: var(--muted);
+    background: var(--warning-bg);
+
+    border-color: #f1e4c7;
+
+}
+
+
+.assessment-card.revision,
+.assessment-card.incomplete {
+
+    background: var(--danger-bg);
+
+    border-color: #f0d5d5;
+
+}
+
+
+.summary-label {
 
     font-size: 10px;
 
@@ -591,59 +661,84 @@ textarea {
 
     letter-spacing: 1px;
 
-}
-
-
-.analysis-summary h2 {
-
-    font-size: 24px;
-
-    margin: 5px 0;
-
-}
-
-
-.analysis-summary p {
-
-    font-size: 12px;
-
     color: var(--muted);
 
 }
 
 
-.score-circle {
+.assessment-card h2 {
 
-    width: 75px;
+    font-size: 23px;
 
-    height: 75px;
+    margin: 6px 0;
 
-    border: 5px solid var(--primary);
+    color: var(--success);
 
-    border-radius: 50%;
+}
+
+
+.assessment-card.minor h2 {
+
+    color: var(--warning);
+
+}
+
+
+.assessment-card.revision h2,
+.assessment-card.incomplete h2 {
+
+    color: var(--danger);
+
+}
+
+
+.assessment-card p {
+
+    font-size: 12px;
+
+    max-width: 650px;
+
+}
+
+
+.assessment-icon {
+
+    width: 55px;
+
+    height: 55px;
 
     display: grid;
 
     place-items: center;
 
-    font-size: 17px;
+    background: white;
+
+    border-radius: 50%;
+
+    font-size: 25px;
+
+    color: var(--success);
 
     font-weight: 800;
-
-    color: var(--primary);
 
 }
 
 
-.checks-list {
 
-    margin: 22px 0;
+/* RESULT BLOCKS */
 
-    display: grid;
+.results-block {
 
-    grid-template-columns: 1fr 1fr;
+    margin-top: 25px;
 
-    gap: 10px;
+}
+
+
+.results-block h4 {
+
+    font-size: 14px;
+
+    margin-bottom: 14px;
 
 }
 
@@ -652,13 +747,17 @@ textarea {
 
     display: flex;
 
-    gap: 10px;
+    gap: 12px;
 
-    padding: 12px;
+    align-items: flex-start;
+
+    padding: 13px;
 
     background: #f8fafb;
 
     border-radius: 6px;
+
+    margin-bottom: 8px;
 
     font-size: 12px;
 
@@ -668,6 +767,8 @@ textarea {
 .check-icon {
 
     font-weight: 800;
+
+    font-size: 15px;
 
 }
 
@@ -686,79 +787,105 @@ textarea {
 }
 
 
-.feedback-box {
+.check-detail {
 
-    border: 1px solid var(--border);
+    display: block;
 
-    border-radius: 7px;
+    margin-top: 4px;
 
-    padding: 18px;
+    color: var(--muted);
 
-    margin-top: 15px;
-
-}
-
-
-.feedback-box h4 {
-
-    font-size: 13px;
-
-    margin-bottom: 12px;
+    font-size: 11px;
 
 }
 
+
+
+/* FEEDBACK */
 
 .feedback-item {
 
+    padding: 12px 14px;
+
+    background: #f8fafb;
+
+    border-left: 3px solid var(--primary);
+
+    border-radius: 4px;
+
     font-size: 12px;
 
-    padding: 9px 0;
-
-    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
 
 }
 
 
-.feedback-item:last-child {
+.suggestions-block {
 
-    border-bottom: none;
-
-}
-
-
-.suggestions-box {
+    padding: 18px;
 
     background: #fffaf0;
 
-    border-color: #f1e4c7;
-
-}
-
-
-
-/* =====================================================
-   GENERATED REPORT
-   ===================================================== */
-
-
-.generated-section {
-
-    margin-top: 25px;
-
-    border: 1px solid var(--border);
+    border: 1px solid #f1e4c7;
 
     border-radius: 8px;
 
-    overflow: hidden;
+}
+
+
+.suggestions-block .feedback-item {
+
+    border-left-color: var(--warning);
 
 }
 
 
-.generated-header {
+
+/* EVIDENCE */
+
+.evidence-item {
+
+    padding: 14px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 6px;
+
+    margin-bottom: 10px;
+
+    font-size: 12px;
+
+}
+
+
+.evidence-item blockquote {
+
+    margin: 8px 0;
+
+    padding: 10px;
 
     background: #f5f8fa;
 
-    padding: 18px;
+    border-left: 3px solid var(--primary);
+
+    color: var(--muted);
+
+}
+
+
+
+/* FINAL REPORT */
+
+.final-block {
+
+    border-top: 1px solid var(--border);
+
+    padding-top: 25px;
+
+}
+
+
+.final-heading {
 
     display: flex;
 
@@ -766,53 +893,38 @@ textarea {
 
     align-items: center;
 
-}
-
-
-.generated-header span {
-
-    font-size: 9px;
-
-    font-weight: 800;
-
-    letter-spacing: 1px;
-
-    color: var(--muted);
+    margin-bottom: 20px;
 
 }
 
 
-.generated-header h4 {
+.final-heading h3 {
 
-    font-size: 16px;
+    margin-top: 5px;
 
-    margin-top: 4px;
+    font-size: 18px;
 
 }
 
 
-.verified-badge {
+.change-status {
 
-    color: var(--warning) !important;
-
-    background: var(--warning-bg);
-
-    padding: 7px 10px;
+    padding: 7px 12px;
 
     border-radius: 20px;
+
+    background: var(--success-bg);
+
+    color: var(--success);
+
+    font-size: 10px;
+
+    font-weight: 800;
 
 }
 
 
 .report-output {
-
-    border: none;
-
-    border-radius: 0;
-
-    background: white;
-
-    padding: 25px;
 
     min-height: 230px;
 
@@ -820,7 +932,9 @@ textarea {
 
     font-size: 14px;
 
-    resize: vertical;
+    padding: 22px;
+
+    background: #fcfdfe;
 
 }
 
@@ -833,31 +947,30 @@ textarea {
 
     gap: 10px;
 
-    padding: 15px 20px;
-
-    background: #f8fafb;
+    margin-top: 12px;
 
 }
 
 
 .final-disclaimer {
 
-    padding: 12px 20px;
+    background: #f3f6f8;
+
+    padding: 15px;
+
+    border-radius: 6px;
 
     font-size: 11px;
 
     color: var(--muted);
 
-    background: #fff;
+    margin-top: 20px;
 
 }
 
 
 
-/* =====================================================
-   FOOTER
-   ===================================================== */
-
+/* FOOTER */
 
 footer {
 
@@ -877,10 +990,7 @@ footer {
 
 
 
-/* =====================================================
-   RESPONSIVENESS
-   ===================================================== */
-
+/* RESPONSIVENESS */
 
 @media(max-width:700px) {
 
@@ -892,20 +1002,17 @@ footer {
 
     }
 
-
     .topbar {
 
         padding: 0 18px;
 
     }
 
-
     .header-label {
 
         display: none;
 
     }
-
 
     .page-heading {
 
@@ -917,13 +1024,11 @@ footer {
 
     }
 
-
     .page-heading h2 {
 
         font-size: 24px;
 
     }
-
 
     .panel {
 
@@ -931,27 +1036,29 @@ footer {
 
     }
 
-
-    .form-grid,
-    .checks-list {
+    .form-grid {
 
         grid-template-columns: 1fr;
 
     }
 
+    .output-actions {
+
+        flex-direction: column;
+
+    }
+
+    .output-actions button {
+
+        width: 100%;
+
+    }
 
     footer {
 
         flex-direction: column;
 
         gap: 8px;
-
-    }
-
-
-    .output-actions {
-
-        flex-direction: column;
 
     }
 
