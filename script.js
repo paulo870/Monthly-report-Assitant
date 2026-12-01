@@ -1,590 +1,781 @@
-/* =====================================================
-   ACADEMIA POLIGLOTA
+/* =========================================================
    MONTHLY REPORT ASSISTANT
-
-   AI-powered report analysis
-   ===================================================== */
-
-
-/* =====================================================
-   SUPABASE CONFIGURATION
-   ===================================================== */
-
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+   Rule-Based Analysis Engine
+   Academia Poliglota
+   ========================================================= */
 
 
-const supabaseClient = window.supabase.createClient(
+/* =========================================================
+   ELEMENTS
+   ========================================================= */
 
-    SUPABASE_URL,
+const analyseButton = document.getElementById("analyseButton");
 
-    SUPABASE_ANON_KEY
+const results = document.getElementById("results");
 
-);
+const checklist = document.getElementById("checklist");
 
+const feedback = document.getElementById("feedback");
 
+const suggestions = document.getElementById("suggestions");
 
-/* =====================================================
-   APPLICATION STATE
-   ===================================================== */
-
-let currentAnalysis = null;
-
-
-
-/* =====================================================
-   DOM HELPERS
-   ===================================================== */
-
-function getValue(id) {
-
-    return document.getElementById(id).value.trim();
-
-}
+const finalReport = document.getElementById("finalReport");
 
 
-function show(id) {
+/* =========================================================
+   LANGUAGE SETTINGS
+   ========================================================= */
 
-    document.getElementById(id).classList.remove("hidden");
+const translations = {
 
-}
+    en: {
+
+        good: "Good Report",
+        minor: "Minor Improvements",
+        revision: "Revision Recommended",
+        incomplete: "Incomplete Information",
+
+        goodMessage:
+            "The report contains the essential information and follows the reporting requirements.",
+
+        minorMessage:
+            "The report is generally complete, but some improvements are recommended.",
+
+        revisionMessage:
+            "The report requires additional attention before it can be approved.",
+
+        incompleteMessage:
+            "There is insufficient information to generate a reliable monthly report.",
+
+        checks: {
+
+            progress: "Student progress",
+            strengths: "Demonstrated strengths",
+            improvements: "Areas for improvement",
+            recommendations: "Constructive recommendations",
+            additional: "Additional observations",
+            structure: "Report structure"
+
+        },
+
+        missingProgress:
+            "Add specific observations about the student's development.",
+
+        missingStrengths:
+            "Provide at least one observed strength or demonstrated ability.",
+
+        missingImprovements:
+            "Identify a genuine area requiring further development.",
+
+        missingRecommendations:
+            "Provide a recommendation related to the identified development needs.",
+
+        missingAdditional:
+            "No additional observations were provided. This is optional.",
+
+        missingStudent:
+            "Enter the student's name.",
+
+        missingMonth:
+            "Select the reporting month.",
+
+        missingLevel:
+            "Select the student's English level.",
+
+        reportTitle:
+            "Monthly Student Progress Report",
+
+        greeting:
+            "During the reporting period,",
+
+        improvement:
+            "Regarding further development,",
+
+        noReport:
+            "The report cannot be generated because essential information is missing.",
+
+        success:
+            "The report has been generated using only the information provided by the teacher.",
+
+        copySuccess:
+            "Report copied successfully.",
+
+        copyError:
+            "Unable to copy the report.",
+
+        noRecommendations:
+            "A recommendation cannot be generated without teacher input.",
+
+        noImprovements:
+            "No area for improvement was provided. Additional teacher observations are required before a complete report can be generated."
+
+    },
 
 
-function hide(id) {
+    pt: {
 
-    document.getElementById(id).classList.add("hidden");
+        good: "Relatório adequado",
+        minor: "Pequenos ajustes",
+        revision: "Revisão recomendada",
+        incomplete: "Informação incompleta",
 
-}
+        goodMessage:
+            "O relatório contém a informação essencial e cumpre os requisitos estabelecidos.",
+
+        minorMessage:
+            "O relatório está globalmente completo, mas existem alguns aspectos que podem ser melhorados.",
+
+        revisionMessage:
+            "O relatório necessita de revisão antes de ser aprovado.",
+
+        incompleteMessage:
+            "A informação fornecida é insuficiente para elaborar um relatório mensal fiável.",
+
+        checks: {
+
+            progress: "Progresso do aluno",
+            strengths: "Competências demonstradas",
+            improvements: "Áreas a desenvolver",
+            recommendations: "Recomendações construtivas",
+            additional: "Observações adicionais",
+            structure: "Estrutura do relatório"
+
+        },
+
+        missingProgress:
+            "Acrescente observações específicas sobre a evolução do aluno.",
+
+        missingStrengths:
+            "Indique pelo menos uma competência ou capacidade demonstrada pelo aluno.",
+
+        missingImprovements:
+            "Identifique uma área que necessite de desenvolvimento.",
+
+        missingRecommendations:
+            "Apresente uma recomendação relacionada com as necessidades identificadas.",
+
+        missingAdditional:
+            "Não foram fornecidas observações adicionais. Este campo é opcional.",
+
+        missingStudent:
+            "Introduza o nome do aluno.",
+
+        missingMonth:
+            "Seleccione o mês de referência.",
+
+        missingLevel:
+            "Seleccione o nível de inglês do aluno.",
+
+        reportTitle:
+            "Relatório Mensal de Progresso do Aluno",
+
+        greeting:
+            "Durante o período em análise,",
+
+        improvement:
+            "Relativamente às áreas a desenvolver,",
+
+        noReport:
+            "Não é possível gerar o relatório porque faltam informações essenciais.",
+
+        success:
+            "O relatório foi elaborado exclusivamente com base nas informações fornecidas pelo professor.",
+
+        copySuccess:
+            "Relatório copiado com sucesso.",
+
+        copyError:
+            "Não foi possível copiar o relatório.",
+
+        noRecommendations:
+            "Não é possível apresentar recomendações sem informações do professor.",
+
+        noImprovements:
+            "Não foi identificada uma área de desenvolvimento. São necessárias observações adicionais do professor para elaborar um relatório completo."
+
+    }
+
+};
 
 
-function addTextElement(container, className, text) {
-
-    const element = document.createElement("div");
-
-    element.className = className;
-
-    element.textContent = text;
-
-    container.appendChild(element);
-
-    return element;
-
-}
-
-
-
-/* =====================================================
-   COLLECT INFORMATION
-   ===================================================== */
+/* =========================================================
+   COLLECT TEACHER INPUT
+   ========================================================= */
 
 function collectData() {
 
     return {
 
-        student_name: getValue("studentName"),
+        student:
+            document.getElementById("studentName").value.trim(),
 
-        reporting_month: getValue("reportMonth"),
+        month:
+            document.getElementById("reportMonth").value,
 
-        english_level: getValue("studentLevel"),
+        level:
+            document.getElementById("englishLevel").value,
 
-        language: getValue("reportLanguage"),
+        language:
+            document.getElementById("language").value,
 
-        original_report: getValue("originalReport")
+        progress:
+            document.getElementById("progress").value.trim(),
+
+        strengths:
+            document.getElementById("strengths").value.trim(),
+
+        improvements:
+            document.getElementById("improvements").value.trim(),
+
+        recommendations:
+            document.getElementById("recommendations").value.trim(),
+
+        additional:
+            document.getElementById("additionalNotes").value.trim()
 
     };
 
 }
 
 
+/* =========================================================
+   VALIDATION
+   ========================================================= */
 
-/* =====================================================
-   ANALYSE REPORT
-   ===================================================== */
+function validateData(data, t) {
 
-async function analyseReport() {
+    const checks = [];
 
-    const data = collectData();
+    const fields = [
 
+        {
+            key: "progress",
+            value: data.progress,
+            name: t.checks.progress,
+            message: t.missingProgress
+        },
 
-    if (!data.original_report) {
+        {
+            key: "strengths",
+            value: data.strengths,
+            name: t.checks.strengths,
+            message: t.missingStrengths
+        },
 
-        alert("Please enter the teacher's report or observations.");
+        {
+            key: "improvements",
+            value: data.improvements,
+            name: t.checks.improvements,
+            message: t.missingImprovements
+        },
 
-        return;
-
-    }
-
-
-    if (data.original_report.length > 12000) {
-
-        alert("The report is too long. Please shorten it to 12,000 characters.");
-
-        return;
-
-    }
-
-
-    const button = document.getElementById("analyseBtn");
-
-    const loading = document.getElementById("loading");
-
-
-    button.disabled = true;
-
-    button.style.opacity = ".5";
-
-    show("loading");
-
-    hide("analysisSection");
-
-
-    try {
-
-        document.getElementById("loadingMessage").textContent =
-
-            "Analysing the teacher's original observations.";
-
-
-        const { data: sessionData, error: sessionError } =
-
-            await supabaseClient.auth.getSession();
-
-
-        if (sessionError || !sessionData.session) {
-
-            throw new Error(
-
-                "You must be authenticated to use the reporting assistant."
-
-            );
-
+        {
+            key: "recommendations",
+            value: data.recommendations,
+            name: t.checks.recommendations,
+            message: t.missingRecommendations
         }
 
+    ];
 
-        const response = await fetch(
 
-            SUPABASE_URL + "/functions/v1/analyse-report",
+    fields.forEach(field => {
 
-            {
+        checks.push({
 
-                method: "POST",
+            name: field.name,
 
-                headers: {
+            status: field.value ? "pass" : "attention",
 
-                    "Content-Type": "application/json",
+            explanation: field.value
+                ? "Information provided."
+                : field.message
 
-                    "Authorization":
+        });
 
-                        "Bearer " + sessionData.session.access_token,
+    });
 
-                    "apikey": SUPABASE_ANON_KEY
 
-                },
+    checks.push({
 
-                body: JSON.stringify(data)
+        name: t.checks.additional,
 
-            }
+        status: "pass",
+
+        explanation: data.additional
+            ? "Additional observations provided."
+            : t.missingAdditional
+
+    });
+
+
+    checks.push({
+
+        name: t.checks.structure,
+
+        status: "pass",
+
+        explanation:
+            "The generated report uses the required two-paragraph structure."
+
+    });
+
+
+    return checks;
+
+}
+
+
+/* =========================================================
+   EVALUATION
+   ========================================================= */
+
+function evaluateReport(data) {
+
+    const missing = [];
+
+    if (!data.student) missing.push("student");
+
+    if (!data.month) missing.push("month");
+
+    if (!data.level) missing.push("level");
+
+    if (!data.progress) missing.push("progress");
+
+    if (!data.strengths) missing.push("strengths");
+
+    if (!data.improvements) missing.push("improvements");
+
+    if (!data.recommendations) missing.push("recommendations");
+
+
+    if (missing.length > 0) {
+
+        return {
+
+            status: "incomplete",
+
+            missing
+
+        };
+
+    }
+
+
+    return {
+
+        status: "good",
+
+        missing: []
+
+    };
+
+}
+
+
+/* =========================================================
+   GENERATE REPORT
+   ========================================================= */
+
+function generateReport(data, t) {
+
+    if (
+        !data.progress ||
+        !data.strengths ||
+        !data.improvements ||
+        !data.recommendations
+    ) {
+
+        return "";
+
+    }
+
+
+    let firstParagraph = "";
+
+    let secondParagraph = "";
+
+
+    if (data.language === "en") {
+
+        firstParagraph =
+            `${data.student} demonstrated the following progress during the reporting period: ${data.progress} ` +
+            `The student's demonstrated strengths include ${data.strengths}`;
+
+
+        secondParagraph =
+            `Regarding further development, ${data.student} would benefit from focusing on ${data.improvements} ` +
+            `The recommended areas of practice are: ${data.recommendations}`;
+
+    }
+
+
+    if (data.language === "pt") {
+
+        firstParagraph =
+            `Durante o período em análise, ${data.student} demonstrou a seguinte evolução: ${data.progress} ` +
+            `Entre as competências demonstradas, destacam-se ${data.strengths}`;
+
+
+        secondParagraph =
+            `Relativamente às áreas a desenvolver, ${data.student} deverá continuar a trabalhar ${data.improvements} ` +
+            `Recomenda-se, por isso, ${data.recommendations}`;
+
+    }
+
+
+    return `${firstParagraph.trim()}\n\n${secondParagraph.trim()}`;
+
+}
+
+
+/* =========================================================
+   FEEDBACK
+   ========================================================= */
+
+function generateFeedback(data, evaluation, t) {
+
+    const messages = [];
+
+
+    if (evaluation.status === "incomplete") {
+
+        if (!data.student) messages.push(t.missingStudent);
+
+        if (!data.month) messages.push(t.missingMonth);
+
+        if (!data.level) messages.push(t.missingLevel);
+
+        if (!data.progress) messages.push(t.missingProgress);
+
+        if (!data.strengths) messages.push(t.missingStrengths);
+
+        if (!data.improvements) messages.push(t.missingImprovements);
+
+        if (!data.recommendations) messages.push(t.missingRecommendations);
+
+    } else {
+
+        messages.push(t.success);
+
+    }
+
+
+    return messages;
+
+}
+
+
+/* =========================================================
+   SUGGESTIONS
+   ========================================================= */
+
+function generateSuggestions(data, t) {
+
+    const messages = [];
+
+
+    if (!data.progress) {
+
+        messages.push(t.missingProgress);
+
+    }
+
+
+    if (!data.strengths) {
+
+        messages.push(t.missingStrengths);
+
+    }
+
+
+    if (!data.improvements) {
+
+        messages.push(t.missingImprovements);
+
+    }
+
+
+    if (!data.recommendations) {
+
+        messages.push(t.missingRecommendations);
+
+    }
+
+
+    if (!messages.length) {
+
+        messages.push(
+
+            data.language === "en"
+                ? "Review the generated report to ensure that all statements accurately reflect your observations."
+                : "Reveja o relatório gerado para garantir que todas as afirmações correspondem às suas observações."
 
         );
 
-
-        const result = await response.json();
-
-
-        if (!response.ok) {
-
-            throw new Error(
-
-                result.error || "The analysis could not be completed."
-
-            );
-
-        }
-
-
-        currentAnalysis = result;
-
-
-        displayAnalysis(result);
-
-
-        show("analysisSection");
-
-
-        document.getElementById("analysisSection")
-
-            .scrollIntoView({
-
-                behavior: "smooth",
-
-                block: "start"
-
-            });
-
-
     }
 
-    catch (error) {
 
-        console.error(error);
-
-        alert(error.message || "An unexpected error occurred.");
-
-    }
-
-    finally {
-
-        hide("loading");
-
-        button.disabled = false;
-
-        button.style.opacity = "1";
-
-    }
+    return messages;
 
 }
 
 
+/* =========================================================
+   DISPLAY CHECKLIST
+   ========================================================= */
 
-/* =====================================================
-   DISPLAY ANALYSIS
-   ===================================================== */
+function displayChecklist(items) {
 
-function displayAnalysis(result) {
-
-    const language = getValue("reportLanguage");
-
-
-    const assessment = result.assessment;
+    checklist.innerHTML = "";
 
 
-    const title = document.getElementById("assessmentTitle");
+    items.forEach(item => {
 
-    const message = document.getElementById("assessmentMessage");
+        const element = document.createElement("div");
 
-    const card = document.getElementById("assessmentCard");
-
-    const icon = document.getElementById("assessmentIcon");
-
-
-    const labels = {
-
-        good: language === "en"
-
-            ? "GOOD ENOUGH"
-
-            : "RELATÓRIO ADEQUADO",
-
-        minor: language === "en"
-
-            ? "MINOR IMPROVEMENTS"
-
-            : "PEQUENOS AJUSTES",
-
-        revision: language === "en"
-
-            ? "NEEDS REVISION"
-
-            : "NECESSITA DE REVISÃO",
-
-        incomplete: language === "en"
-
-            ? "INCOMPLETE"
-
-            : "INCOMPLETO"
-
-    };
-
-
-    card.className = "assessment-card";
-
-
-    if (assessment === "minor") {
-
-        card.classList.add("minor");
-
-        icon.textContent = "!";
-
-    }
-
-    else if (assessment === "revision" ||
-
-             assessment === "incomplete") {
-
-        card.classList.add(assessment);
-
-        icon.textContent = "!";
-
-    }
-
-    else {
-
-        icon.textContent = "✓";
-
-    }
-
-
-    title.textContent = labels[assessment] || assessment;
-
-
-    message.textContent = result.assessment_message;
-
-
-
-    /* REPORTING CHECKS */
-
-    const checksList = document.getElementById("checksList");
-
-    checksList.replaceChildren();
-
-
-    result.checks.forEach(check => {
-
-        const item = document.createElement("div");
-
-        item.className = "check-item";
+        element.className = "check-item";
 
 
         const icon = document.createElement("span");
 
-        icon.className = "check-icon " +
-
-            (check.status === "pass" ? "pass" : "fail");
+        icon.className = `check-icon ${item.status}`;
 
         icon.textContent =
-
-            check.status === "pass" ? "✓" : "✕";
+            item.status === "pass" ? "✓" : "!";
 
 
         const content = document.createElement("div");
 
 
-        const heading = document.createElement("strong");
-
-        heading.textContent = check.name;
-
-
-        const detail = document.createElement("span");
-
-        detail.className = "check-detail";
-
-        detail.textContent = check.explanation;
-
-
-        content.appendChild(heading);
-
-        content.appendChild(detail);
-
-
-        item.appendChild(icon);
-
-        item.appendChild(content);
-
-
-        checksList.appendChild(item);
-
-    });
-
-
-
-    /* PROFESSIONAL FEEDBACK */
-
-    const feedbackList = document.getElementById("feedbackList");
-
-    feedbackList.replaceChildren();
-
-
-    result.feedback.forEach(item => {
-
-        addTextElement(
-
-            feedbackList,
-
-            "feedback-item",
-
-            item
-
-        );
-
-    });
-
-
-
-    /* SUGGESTIONS */
-
-    const suggestionsList = document.getElementById("suggestionsList");
-
-    const suggestionsBlock = document.getElementById("suggestionsBlock");
-
-
-    suggestionsList.replaceChildren();
-
-
-    if (result.suggestions.length === 0) {
-
-        addTextElement(
-
-            suggestionsList,
-
-            "feedback-item",
-
-            language === "en"
-
-                ? "No changes are necessary. The report already meets the required standards."
-
-                : "Não são necessárias alterações. O relatório já cumpre os critérios estabelecidos."
-
-        );
-
-        suggestionsBlock.classList.remove("suggestions-block");
-
-    }
-
-    else {
-
-        suggestionsBlock.classList.add("suggestions-block");
-
-
-        result.suggestions.forEach(item => {
-
-            addTextElement(
-
-                suggestionsList,
-
-                "feedback-item",
-
-                item
-
-            );
-
-        });
-
-    }
-
-
-
-    /* EVIDENCE */
-
-    const evidenceList = document.getElementById("evidenceList");
-
-    evidenceList.replaceChildren();
-
-
-    result.evidence.forEach(item => {
-
-        const box = document.createElement("div");
-
-        box.className = "evidence-item";
-
-
         const title = document.createElement("strong");
 
-        title.textContent = item.claim;
+        title.textContent = item.name;
 
 
-        const quote = document.createElement("blockquote");
+        const description = document.createElement("p");
 
-        quote.textContent = item.source_quote || "No direct quotation supplied.";
-
-
-        const explanation = document.createElement("p");
-
-        explanation.textContent = item.explanation;
+        description.textContent = item.explanation;
 
 
-        box.appendChild(title);
+        content.appendChild(title);
 
-        box.appendChild(quote);
-
-        box.appendChild(explanation);
+        content.appendChild(description);
 
 
-        evidenceList.appendChild(box);
+        element.appendChild(icon);
+
+        element.appendChild(content);
+
+
+        checklist.appendChild(element);
 
     });
-
-
-
-    /* FINAL REPORT */
-
-    document.getElementById("generatedReport").value =
-
-        result.final_report;
-
-
-    const changeStatus = document.getElementById("changeStatus");
-
-
-    changeStatus.textContent = result.changes_made
-
-        ? (language === "en" ? "IMPROVED VERSION" : "VERSÃO REVISTA")
-
-        : (language === "en" ? "ORIGINAL PRESERVED" : "ORIGINAL PRESERVADO");
 
 }
 
 
+/* =========================================================
+   DISPLAY LISTS
+   ========================================================= */
 
-/* =====================================================
+function displayList(container, items) {
+
+    container.innerHTML = "";
+
+
+    items.forEach(item => {
+
+        const element = document.createElement("div");
+
+        element.className = "result-item";
+
+        element.textContent = item;
+
+        container.appendChild(element);
+
+    });
+
+}
+
+
+/* =========================================================
+   MONTH FORMATTING
+   ========================================================= */
+
+function formatMonth(value, language) {
+
+    if (!value) return "";
+
+    const [year, month] = value.split("-").map(Number);
+
+    const date = new Date(year, month - 1, 1, 12);
+
+
+    return date.toLocaleDateString(
+
+        language === "pt" ? "pt-PT" : "en-GB",
+
+        {
+            month: "long",
+            year: "numeric"
+        }
+
+    );
+
+}
+
+
+/* =========================================================
+   MAIN ANALYSIS
+   ========================================================= */
+
+function analyseReport() {
+
+    const data = collectData();
+
+    const t = translations[data.language];
+
+    const evaluation = evaluateReport(data);
+
+    const checks = validateData(data, t);
+
+    const feedbackItems =
+        generateFeedback(data, evaluation, t);
+
+    const suggestionItems =
+        generateSuggestions(data, t);
+
+
+    const report = evaluation.status === "incomplete"
+        ? ""
+        : generateReport(data, t);
+
+
+    const assessmentTitle = document.getElementById("assessmentTitle");
+
+    const assessmentMessage = document.getElementById("assessmentMessage");
+
+    const assessmentBadge = document.getElementById("assessmentBadge");
+
+
+    assessmentBadge.className =
+        `badge ${evaluation.status}`;
+
+    assessmentBadge.textContent =
+        t[evaluation.status];
+
+
+    assessmentTitle.textContent =
+        t[evaluation.status];
+
+
+    assessmentMessage.textContent =
+        evaluation.status === "incomplete"
+            ? t.incompleteMessage
+            : t.goodMessage;
+
+
+    displayChecklist(checks);
+
+    displayList(feedback, feedbackItems);
+
+    displayList(suggestions, suggestionItems);
+
+
+    document.getElementById("outputStudent").textContent =
+        data.student || "—";
+
+    document.getElementById("outputMonth").textContent =
+        formatMonth(data.month, data.language) || "—";
+
+    document.getElementById("outputLevel").textContent =
+        data.level || "—";
+
+
+    finalReport.value = report;
+
+
+    if (!report) {
+
+        finalReport.placeholder = t.noReport;
+
+    }
+
+
+    results.classList.remove("hidden");
+
+    results.scrollIntoView({
+
+        behavior: "smooth",
+
+        block: "start"
+
+    });
+
+}
+
+
+/* =========================================================
    COPY REPORT
-   ===================================================== */
+   ========================================================= */
 
 async function copyReport() {
 
-    const report = getValue("generatedReport");
+    const text = finalReport.value.trim();
 
-
-    if (!report) return;
+    if (!text) return;
 
 
     try {
 
-        await navigator.clipboard.writeText(report);
+        await navigator.clipboard.writeText(text);
 
-        alert("Report copied successfully.");
+        const button = document.getElementById("copyButton");
 
-    }
+        button.textContent = "Copied!";
 
-    catch {
+        setTimeout(() => {
 
-        alert("Unable to copy the report. Please select and copy it manually.");
+            button.textContent = "Copy Report";
+
+        }, 2000);
+
+    } catch (error) {
+
+        alert("Unable to copy the report.");
 
     }
 
 }
 
 
-
-/* =====================================================
+/* =========================================================
    DOWNLOAD REPORT
-   ===================================================== */
+   ========================================================= */
 
 function downloadReport() {
 
     const data = collectData();
 
-    const report = getValue("generatedReport");
-
+    const report = finalReport.value.trim();
 
     if (!report) return;
 
 
     const content =
 
-        "ACADEMIA POLIGLOTA\n" +
+        `ACADEMIA POLIGLOTA\n` +
 
-        "MONTHLY STUDENT REPORT\n\n" +
+        `MONTHLY STUDENT PROGRESS REPORT\n\n` +
 
-        "Student: " + data.student_name + "\n" +
+        `Student: ${data.student}\n` +
 
-        "Month: " + data.reporting_month + "\n" +
+        `Month: ${formatMonth(data.month, data.language)}\n` +
 
-        "Level: " + (data.english_level || "Not specified") +
+        `Level: ${data.level}\n\n` +
 
-        "\n\n" +
-
-        report;
+        `${report}`;
 
 
     const blob = new Blob(
@@ -598,17 +789,14 @@ function downloadReport() {
 
     const url = URL.createObjectURL(blob);
 
-
     const link = document.createElement("a");
+
 
     link.href = url;
 
-
     link.download =
 
-        data.student_name.replace(/\s+/g, "_") +
-
-        "_Monthly_Report.txt";
+        `Monthly_Report_${data.student.replace(/\s+/g, "_")}.txt`;
 
 
     link.click();
@@ -617,3 +805,18 @@ function downloadReport() {
     URL.revokeObjectURL(url);
 
 }
+
+
+/* =========================================================
+   EVENT LISTENERS
+   ========================================================= */
+
+analyseButton.addEventListener("click", analyseReport);
+
+document
+    .getElementById("copyButton")
+    .addEventListener("click", copyReport);
+
+document
+    .getElementById("downloadButton")
+    .addEventListener("click", downloadReport);
