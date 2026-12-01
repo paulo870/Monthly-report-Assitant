@@ -10,470 +10,408 @@
 
     <link rel="stylesheet" href="style.css">
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 </head>
 
 <body>
 
-    <header class="topbar">
+<header class="topbar">
 
-        <div class="brand">
+    <div class="brand">
 
-            <div class="brand-icon">P</div>
+        <div class="brand-icon">P</div>
+
+        <div>
+            <h1>ACADEMIA POLIGLOTA</h1>
+            <span>MONTHLY REPORT ASSISTANT</span>
+        </div>
+
+    </div>
+
+    <div class="header-label">
+        ACADEMIC MANAGEMENT
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <section class="page-heading">
+
+        <div>
+
+            <span class="eyebrow">ACADEMIC MANAGEMENT</span>
+
+            <h2>Monthly Report Assistant</h2>
+
+            <p>
+                Analyse, improve and standardise monthly student
+                performance reports.
+            </p>
+
+        </div>
+
+        <div class="status-badge">
+            <span></span>
+            AI-POWERED ANALYSIS
+        </div>
+
+    </section>
+
+
+    <!-- STUDENT INFORMATION -->
+
+    <section class="panel">
+
+        <div class="section-heading">
 
             <div>
-                <h1>ACADEMIA POLIGLOTA</h1>
-                <span>MONTHLY REPORT ASSISTANT</span>
+                <span class="step">01</span>
+                <h3>Student Information</h3>
             </div>
 
         </div>
 
-        <div class="header-label">
-            REPORT MANAGEMENT
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label for="studentName">Student Name</label>
+
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Enter student name"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="reportMonth">Reporting Month</label>
+
+                <input
+                    type="month"
+                    id="reportMonth"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="reportLanguage">Report Language</label>
+
+                <select id="reportLanguage">
+
+                    <option value="en">
+                        English (United Kingdom)
+                    </option>
+
+                    <option value="pt">
+                        Português (Angola)
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="studentLevel">English Level</label>
+
+                <select id="studentLevel">
+
+                    <option value="">Not specified</option>
+
+                    <option>A1 - Beginner</option>
+                    <option>A2 - Elementary</option>
+                    <option>B1 - Intermediate</option>
+                    <option>B2 - Upper Intermediate</option>
+                    <option>C1 - Advanced</option>
+
+                </select>
+
+            </div>
+
         </div>
 
-    </header>
+    </section>
 
 
-    <main class="container">
+
+    <!-- ORIGINAL INFORMATION -->
+
+    <section class="panel">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="step">02</span>
+                <h3>Original Teacher Report</h3>
+            </div>
+
+            <span class="required-label">
+                SOURCE INFORMATION
+            </span>
+
+        </div>
 
 
-        <!-- PAGE HEADING -->
+        <p class="section-description">
 
-        <section class="page-heading">
+            Paste the teacher's original monthly report or their
+            observations about the student's performance.
+
+            The AI will use this information as its only source
+            of evidence.
+
+        </p>
+
+
+        <div class="form-group">
+
+            <label for="originalReport">
+                Teacher's Report / Observations
+            </label>
+
+            <textarea
+                id="originalReport"
+                class="main-input"
+                placeholder="Paste the original report or write your observations here...
+
+For example:
+
+Manuel participates well in class and understands most of the content. He has become more confident when speaking English. However, he struggles with pronunciation and sometimes has difficulty constructing sentences. He should practise speaking regularly and work on sentence structure."
+            ></textarea>
+
+            <small>
+                You may submit a complete report or unstructured teacher observations.
+            </small>
+
+        </div>
+
+
+        <div class="privacy-note">
+
+            <strong>Evidence-based reporting</strong>
+
+            <p>
+                The AI cannot invent student achievements, weaknesses,
+                attendance records, confidence levels or recommendations.
+                Every statement must be supported by the original information.
+            </p>
+
+        </div>
+
+
+        <button
+            class="primary-button analyse-button"
+            id="analyseBtn"
+            onclick="analyseReport()"
+        >
+
+            <span>Analyse Report</span>
+
+            <span>→</span>
+
+        </button>
+
+
+        <div id="loading" class="loading hidden">
+
+            <div class="loader"></div>
 
             <div>
 
-                <span class="eyebrow">ACADEMIC MANAGEMENT</span>
+                <strong>Analysing report...</strong>
 
-                <h2>Monthly Report Assistant</h2>
-
-                <p>
-                    Analyse, review and standardise monthly student
-                    performance reports.
+                <p id="loadingMessage">
+                    Evaluating the teacher's observations.
                 </p>
 
             </div>
 
-            <div class="status-badge">
-                <span></span>
-                RULE-BASED ANALYSIS
+        </div>
+
+    </section>
+
+
+
+    <!-- ANALYSIS RESULTS -->
+
+    <section id="analysisSection" class="panel hidden">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="step">03</span>
+                <h3>Analysis Results</h3>
             </div>
 
-        </section>
+        </div>
 
 
-        <!-- STUDENT INFORMATION -->
+        <div id="assessmentCard" class="assessment-card">
 
-        <section class="panel">
+            <div>
 
-            <div class="section-heading">
-
-                <div>
-                    <span class="step">01</span>
-                    <h3>Student Information</h3>
-                </div>
-
-            </div>
-
-
-            <div class="form-grid">
-
-                <div class="form-group">
-
-                    <label for="studentName">
-                        Student Name
-                    </label>
-
-                    <input
-                        type="text"
-                        id="studentName"
-                        placeholder="Enter student name"
-                    >
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="reportMonth">
-                        Reporting Month
-                    </label>
-
-                    <input
-                        type="month"
-                        id="reportMonth"
-                    >
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="reportLanguage">
-                        Report Language
-                    </label>
-
-                    <select id="reportLanguage">
-
-                        <option value="en">
-                            English (UK)
-                        </option>
-
-                        <option value="pt">
-                            Português (Angola)
-                        </option>
-
-                    </select>
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="studentLevel">
-                        English Level
-                    </label>
-
-                    <select id="studentLevel">
-
-                        <option value="">Select level</option>
-
-                        <option>A1 - Beginner</option>
-                        <option>A2 - Elementary</option>
-                        <option>B1 - Intermediate</option>
-                        <option>B2 - Upper Intermediate</option>
-                        <option>C1 - Advanced</option>
-
-                    </select>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- TEACHER OBSERVATIONS -->
-
-        <section class="panel">
-
-            <div class="section-heading">
-
-                <div>
-                    <span class="step">02</span>
-                    <h3>Teacher's Observations</h3>
-                </div>
-
-                <span class="required-label">
-                    SOURCE INFORMATION
+                <span class="summary-label">
+                    OVERALL ASSESSMENT
                 </span>
 
+                <h2 id="assessmentTitle"></h2>
+
+                <p id="assessmentMessage"></p>
+
             </div>
 
+            <div id="assessmentIcon" class="assessment-icon">
+                ✓
+            </div>
+
+        </div>
+
+
+
+        <!-- ANALYSIS CHECKS -->
+
+        <div class="results-block">
+
+            <h4>Reporting Guidelines</h4>
+
+            <div id="checksList"></div>
+
+        </div>
+
+
+
+        <!-- FEEDBACK -->
+
+        <div class="results-block">
+
+            <h4>Professional Feedback</h4>
+
+            <div id="feedbackList"></div>
+
+        </div>
+
+
+
+        <!-- IMPROVEMENTS -->
+
+        <div id="suggestionsBlock" class="results-block suggestions-block">
+
+            <h4>Suggested Improvements</h4>
+
+            <div id="suggestionsList"></div>
+
+        </div>
+
+
+
+        <!-- EVIDENCE -->
+
+        <div class="results-block">
+
+            <h4>Evidence and Validation</h4>
 
             <p class="section-description">
-
-                Provide objective observations about the student's
-                performance throughout the reporting month.
-
+                These observations show how the analysis relates
+                to the teacher's original information.
             </p>
 
+            <div id="evidenceList"></div>
 
-            <div class="form-group">
-
-                <label for="progress">
-                    Progress and Strengths
-                </label>
-
-                <textarea
-                    id="progress"
-                    placeholder="Describe the student's progress, understanding, achievements and strengths..."
-                ></textarea>
-
-                <small>
-                    What has the student demonstrated during the month?
-                </small>
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="communication">
-                    Confidence and Communication
-                </label>
-
-                <textarea
-                    id="communication"
-                    placeholder="Describe the student's confidence, participation, fluency and communication skills..."
-                ></textarea>
-
-                <small>
-                    Include observable developments only.
-                </small>
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="improvement">
-                    Areas Requiring Improvement
-                </label>
-
-                <textarea
-                    id="improvement"
-                    placeholder="Identify specific skills or language areas requiring further development..."
-                ></textarea>
-
-                <small>
-                    At least one area for improvement is required.
-                </small>
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="recommendations">
-                    Teacher's Recommendations
-                </label>
-
-                <textarea
-                    id="recommendations"
-                    placeholder="Describe the practice or strategies recommended to support further development..."
-                ></textarea>
-
-                <small>
-                    Recommendations should relate to the identified areas for improvement.
-                </small>
-
-            </div>
-
-
-            <div class="privacy-note">
-
-                <strong>Information integrity:</strong>
-
-                The assistant will only use information supplied
-                by the teacher. It will not invent achievements,
-                difficulties or recommendations.
-
-            </div>
-
-        </section>
-
-
-
-        <!-- ANALYSIS -->
-
-        <section class="panel">
-
-            <div class="section-heading">
-
-                <div>
-                    <span class="step">03</span>
-                    <h3>Report Analysis</h3>
-                </div>
-
-            </div>
-
-
-            <p class="section-description">
-
-                The system evaluates the report against the official
-                Academia Poliglota monthly reporting guidelines.
-
-            </p>
-
-
-            <button
-                class="primary-button"
-                onclick="analyseReport()"
-            >
-
-                Analyse Report
-
-                <span>→</span>
-
-            </button>
-
-
-            <div id="analysisResults" class="analysis-results hidden">
-
-
-                <div class="analysis-summary">
-
-                    <div>
-
-                        <span class="summary-label">
-                            REPORT ASSESSMENT
-                        </span>
-
-                        <h2 id="qualityScore">--</h2>
-
-                        <p id="qualityMessage"></p>
-
-                    </div>
-
-
-                    <div class="score-circle" id="scoreCircle">
-
-                        <span id="scoreNumber">0%</span>
-
-                    </div>
-
-                </div>
-
-
-
-                <div class="checks-list" id="checksList"></div>
-
-
-
-                <div class="feedback-box">
-
-                    <h4>Professional Feedback</h4>
-
-                    <div id="feedbackList"></div>
-
-                </div>
-
-
-
-                <div class="feedback-box suggestions-box">
-
-                    <h4>Suggested Improvements</h4>
-
-                    <div id="suggestionsList"></div>
-
-                </div>
-
-
-
-            </div>
-
-        </section>
+        </div>
 
 
 
         <!-- FINAL REPORT -->
 
-        <section class="panel">
+        <div class="results-block final-block">
 
-            <div class="section-heading">
+            <div class="final-heading">
 
                 <div>
-                    <span class="step">04</span>
-                    <h3>Final Monthly Report</h3>
+
+                    <span class="eyebrow">FINAL DOCUMENT</span>
+
+                    <h3>Generated Monthly Report</h3>
+
                 </div>
+
+                <span id="changeStatus" class="change-status"></span>
 
             </div>
 
 
             <p class="section-description">
-
-                Generate the final report using the teacher's
-                original observations.
-
+                The final report is editable. Review it before submission.
             </p>
 
 
-            <button
-                class="primary-button generate-button"
-                onclick="generateReport()"
-            >
-
-                Generate Monthly Report
-
-                <span>→</span>
-
-            </button>
+            <textarea
+                id="generatedReport"
+                class="report-output"
+            ></textarea>
 
 
+            <div class="output-actions">
 
-            <div id="generatedSection" class="generated-section hidden">
-
-
-                <div class="generated-header">
-
-                    <div>
-
-                        <span>FINAL DOCUMENT</span>
-
-                        <h4 id="generatedStudent"></h4>
-
-                    </div>
+                <button
+                    class="secondary-button"
+                    onclick="copyReport()"
+                >
+                    Copy Report
+                </button>
 
 
-                    <span class="verified-badge">
-                        REVIEW REQUIRED
-                    </span>
-
-                </div>
-
-
-
-                <textarea
-                    id="generatedReport"
-                    class="report-output"
-                    readonly
-                ></textarea>
-
-
-
-                <div class="output-actions">
-
-                    <button
-                        class="secondary-button"
-                        onclick="copyReport()"
-                    >
-                        Copy Report
-                    </button>
-
-
-                    <button
-                        class="primary-button"
-                        onclick="downloadReport()"
-                    >
-                        Download Report
-                    </button>
-
-                </div>
-
-
-
-                <p class="final-disclaimer">
-
-                    Review the report before submitting it to the client.
-
-                </p>
-
+                <button
+                    class="primary-button"
+                    onclick="downloadReport()"
+                >
+                    Download Report
+                </button>
 
             </div>
 
-        </section>
+        </div>
+
+
+        <div class="final-disclaimer">
+
+            <strong>Final review required.</strong>
+
+            AI analysis supports the reporting process but does not
+            replace the teacher's or coordinator's professional judgement.
+
+        </div>
+
+    </section>
 
 
 
-        <!-- FOOTER -->
+    <footer>
 
-        <footer>
+        <span>ACADEMIA POLIGLOTA</span>
 
-            <span>ACADEMIA POLIGLOTA</span>
+        <span>
+            Monthly Reporting System · Internal Use
+        </span>
 
-            <span>
-                Monthly Reporting System · Internal Use
-            </span>
-
-        </footer>
+    </footer>
 
 
-    </main>
+</main>
 
 
-    <script src="script.js"></script>
+<script src="script.js"></script>
 
 </body>
 
