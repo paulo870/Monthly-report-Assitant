@@ -506,6 +506,10 @@ existingReport.addEventListener("input", () => {
 /* =========================================================
    BASIC SAFE TEXT CORRECTIONS
    ========================================================= */
+/* =========================================================
+   REPORT IMPROVEMENTS
+   Conservative corrections and wording improvements
+   ========================================================= */
 
 function applySafeCorrections(text) {
 
@@ -526,26 +530,27 @@ function applySafeCorrections(text) {
     }
 
 
+    /* -----------------------------------------
+       BASIC FORMATTING
+       ----------------------------------------- */
+
     replace(
         /[ \t]{2,}/g,
         " ",
-        "Removed repeated spaces."
+        "Removed unnecessary repeated spaces."
     );
-
 
     replace(
         /[ \t]+([,.;!?])/g,
         "$1",
-        "Removed unnecessary spaces before punctuation."
+        "Corrected spacing before punctuation."
     );
-
 
     replace(
         /([,;:!?])([A-Za-zÀ-ÿ])/g,
         "$1 $2",
-        "Added missing spaces after punctuation."
+        "Corrected spacing after punctuation."
     );
-
 
     replace(
         /([.!?])([A-Za-zÀ-ÿ])/g,
@@ -553,39 +558,172 @@ function applySafeCorrections(text) {
         "Corrected spacing between sentences."
     );
 
-
-    replace(
-        /([!?]){2,}/g,
-        "$1",
-        "Removed repeated punctuation."
-    );
-
-
     replace(
         /,{2,}/g,
         ",",
         "Corrected repeated commas."
     );
 
-
     replace(
-        /([a-z])([.!?])(\s*)([a-z])/g,
-        (match, first, punctuation, spaces, next) => {
-
-            return first + punctuation + " " + next.toUpperCase();
-
-        },
-        "Corrected sentence capitalisation where clearly identifiable."
+        /([!?]){2,}/g,
+        "$1",
+        "Corrected repeated punctuation."
     );
 
 
+    /* -----------------------------------------
+       ENGLISH: WORDING IMPROVEMENTS
+       ----------------------------------------- */
+
+    if (getLanguage() === "en") {
+
+        replace(
+            /\bin order to\b/gi,
+            "to",
+            "Simplified unnecessarily long expressions."
+        );
+
+        replace(
+            /\bhas a good understanding of\b/gi,
+            "demonstrates a good understanding of",
+            "Improved the wording of the student's demonstrated understanding."
+        );
+
+        replace(
+            /\bhas a very good understanding of\b/gi,
+            "demonstrates a very good understanding of",
+            "Improved the wording of the student's demonstrated understanding."
+        );
+
+        replace(
+            /\bis able to\b/gi,
+            "can",
+            "Made unnecessarily wordy expressions more concise."
+        );
+
+        replace(
+            /\bneeds to improve on\b/gi,
+            "needs to improve",
+            "Corrected an unnecessarily wordy expression."
+        );
+
+        replace(
+            /\bhas shown improvements in\b/gi,
+            "has made progress in",
+            "Improved the wording describing student progress."
+        );
+
+        replace(
+            /\bhas shown improvement in\b/gi,
+            "has made progress in",
+            "Improved the wording describing student progress."
+        );
+
+        replace(
+            /\bhas been improving in\b/gi,
+            "has been making progress in",
+            "Improved the wording describing student progress."
+        );
+
+        replace(
+            /\bmake more efforts\b/gi,
+            "make greater efforts",
+            "Corrected an unnatural expression."
+        );
+
+        replace(
+            /\bmore better\b/gi,
+            "better",
+            "Corrected a comparative expression."
+        );
+
+        replace(
+            /\bvery much better\b/gi,
+            "considerably better",
+            "Improved an unnecessarily informal expression."
+        );
+
+        replace(
+            /\ba lot of difficulties\b/gi,
+            "several difficulties",
+            "Improved the wording of a description of difficulties."
+        );
+
+        replace(
+            /\bhas difficulties with\b/gi,
+            "experiences difficulties with",
+            "Improved the wording of a description of difficulties."
+        );
+
+    }
+
+
+    /* -----------------------------------------
+       PORTUGUESE: WORDING IMPROVEMENTS
+       ----------------------------------------- */
+
+    if (getLanguage() === "pt") {
+
+        replace(
+            /\btem vindo a melhorar em\b/gi,
+            "tem demonstrado progressos em",
+            "Melhorou a expressão utilizada para descrever a evolução do aluno."
+        );
+
+        replace(
+            /\btem mostrado melhorias em\b/gi,
+            "tem demonstrado progressos em",
+            "Melhorou a expressão utilizada para descrever a evolução do aluno."
+        );
+
+        replace(
+            /\bprecisa melhorar\b/gi,
+            "precisa de melhorar",
+            "Corrigiu uma construção gramatical."
+        );
+
+        replace(
+            /\btem dificuldades em conseguir\b/gi,
+            "tem dificuldades em",
+            "Simplificou uma expressão desnecessariamente longa."
+        );
+
+        replace(
+            /\bde forma muito boa\b/gi,
+            "de forma satisfatória",
+            "Melhorou uma expressão pouco natural."
+        );
+
+        replace(
+            /\bmais melhor\b/gi,
+            "melhor",
+            "Corrigiu uma construção comparativa."
+        );
+
+    }
+
+
+    /* -----------------------------------------
+       SENTENCE CAPITALISATION
+       ----------------------------------------- */
+
+    corrected = corrected.replace(
+        /(^|[.!?]\s+)([a-zà-ÿ])/g,
+        (match, beginning, letter) => {
+            return beginning + letter.toUpperCase();
+        }
+    );
+
+
+    corrected = corrected.trim();
+
+
     return {
-        text: corrected.trim(),
+        text: corrected,
         changes
     };
 
 }
-
 
 /* =========================================================
    CATEGORY ANALYSIS
@@ -1457,10 +1595,7 @@ function analyseReport(student, attendance, scores, report) {
         analyseReportQuality(report);
 
 
-    const categoryFindings =
-        analyseCategoryCoverage(report);
-
-
+   
     const scoreFindings =
         analyseScoreLanguage(report, scores);
 
@@ -1469,17 +1604,15 @@ function analyseReport(student, attendance, scores, report) {
         analyseAttendance(report, attendance);
 
 
-    const allFindings = [
+   const allFindings = [
 
-        ...qualityFindings,
+    ...qualityFindings,
 
-        ...categoryFindings,
+    ...scoreFindings,
 
-        ...scoreFindings,
+    ...attendanceFindings
 
-        ...attendanceFindings
-
-    ];
+];
 
 
     if (allFindings.length === 0) {
