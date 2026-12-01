@@ -1,21 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Monthly Report Assistant | Academia Poliglota</title>
+    <title>Academia Poliglota | Monthly Report Assistant</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header class="main-header">
-
+    <header class="topbar">
         <div class="brand">
-            <div class="brand-logo">AP</div>
+            <div class="brand-mark">AP</div>
 
             <div>
                 <h1>ACADEMIA POLIGLOTA</h1>
@@ -23,390 +21,589 @@
             </div>
         </div>
 
-        <div class="header-label">
-            REPORTING SYSTEM
+        <div class="topbar-label">
+            TEACHER WORKSPACE
         </div>
-
     </header>
 
 
     <main class="container">
 
-        <section class="intro">
+        <section class="page-heading">
+            <div>
+                <span class="eyebrow">ACADEMIC REPORTING</span>
+                <h2>Student Monthly Report</h2>
 
-            <span class="eyebrow">ACADEMIC REPORTING</span>
-
-            <h2>Student Progress Analysis</h2>
-
-            <p>
-                Prepare professional monthly student reports
-                through a structured evaluation process.
-            </p>
-
+                <p>
+                    Review assessment results, attendance and the teacher's
+                    existing report before preparing the final version.
+                </p>
+            </div>
         </section>
 
 
-        <!-- REPORT INPUT -->
+        <form id="report-form">
 
-        <section class="panel">
+            <!-- STUDENT INFORMATION -->
 
-            <div class="section-heading">
+            <section class="card">
 
-                <div>
-                    <span class="step">01</span>
-                    <h3>Student Information</h3>
+                <div class="section-heading">
+                    <div class="section-number">01</div>
+
+                    <div>
+                        <h3>Student Information</h3>
+                        <p>Enter the student's reporting details.</p>
+                    </div>
                 </div>
 
-            </div>
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="student-name">Student Name</label>
+
+                        <input
+                            type="text"
+                            id="student-name"
+                            placeholder="Enter student's full name"
+                            required
+                        >
+                    </div>
 
 
-            <div class="form-grid">
+                    <div class="form-group">
+                        <label for="report-month">Reporting Month</label>
+
+                        <input
+                            type="month"
+                            id="report-month"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="english-level">English Level</label>
+
+                        <select id="english-level" required>
+                            <option value="">Select level</option>
+                            <option>A1</option>
+                            <option>A2</option>
+                            <option>B1</option>
+                            <option>B2</option>
+                            <option>C1</option>
+                            <option>C2</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="report-language">Report Language</label>
+
+                        <select id="report-language">
+                            <option value="en">English (British)</option>
+                            <option value="pt">Português</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ATTENDANCE -->
+
+            <section class="card">
+
+                <div class="section-heading">
+                    <div class="section-number">02</div>
+
+                    <div>
+                        <h3>Attendance Record</h3>
+                        <p>Record the student's attendance for the month.</p>
+                    </div>
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="total-classes">
+                            Total Classes This Month
+                        </label>
+
+                        <input
+                            type="number"
+                            id="total-classes"
+                            min="0"
+                            step="1"
+                            placeholder="e.g. 12"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="attended-classes">
+                            Classes Attended
+                        </label>
+
+                        <input
+                            type="number"
+                            id="attended-classes"
+                            min="0"
+                            step="1"
+                            placeholder="e.g. 10"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="attendance-summary" id="attendance-summary">
+
+                    <div>
+                        <span>Attendance</span>
+                        <strong id="attendance-percentage">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Classes Attended</span>
+                        <strong id="attendance-attended">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Classes Missed</span>
+                        <strong id="attendance-missed">—</strong>
+                    </div>
+
+                </div>
+
+                <p class="field-note">
+                    Attendance is calculated automatically. The system
+                    will compare these figures with the teacher's report.
+                </p>
+
+            </section>
+
+
+            <!-- ASSESSMENT -->
+
+            <section class="card">
+
+                <div class="section-heading">
+                    <div class="section-number">03</div>
+
+                    <div>
+                        <h3>Academic Assessment</h3>
+                        <p>Enter the teacher's assessment for each category.</p>
+                    </div>
+                </div>
+
+
+                <div class="score-grid">
+
+                    <div class="score-card">
+                        <label for="score-vocabulary">
+                            Vocabulary & Grammar
+                        </label>
+
+                        <div class="score-input">
+                            <input
+                                type="number"
+                                id="score-vocabulary"
+                                min="0"
+                                max="5"
+                                step="0.5"
+                                placeholder="0"
+                                required
+                            >
+
+                            <span>/ 5</span>
+                        </div>
+                    </div>
+
+
+                    <div class="score-card">
+                        <label for="score-listening">
+                            Listening & Speaking
+                        </label>
+
+                        <div class="score-input">
+                            <input
+                                type="number"
+                                id="score-listening"
+                                min="0"
+                                max="5"
+                                step="0.5"
+                                placeholder="0"
+                                required
+                            >
+
+                            <span>/ 5</span>
+                        </div>
+                    </div>
+
+
+                    <div class="score-card">
+                        <label for="score-reading">
+                            Reading & Writing
+                        </label>
+
+                        <div class="score-input">
+                            <input
+                                type="number"
+                                id="score-reading"
+                                min="0"
+                                max="5"
+                                step="0.5"
+                                placeholder="0"
+                                required
+                            >
+
+                            <span>/ 5</span>
+                        </div>
+                    </div>
+
+
+                    <div class="score-card">
+                        <label for="score-engagement">
+                            In-class Engagement
+                        </label>
+
+                        <div class="score-input">
+                            <input
+                                type="number"
+                                id="score-engagement"
+                                min="0"
+                                max="5"
+                                step="0.5"
+                                placeholder="0"
+                                required
+                            >
+
+                            <span>/ 5</span>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="score-summary">
+
+                    <div>
+                        <span>Total Assessment</span>
+                        <strong id="score-total">— / 20</strong>
+                    </div>
+
+                    <div>
+                        <span>Percentage</span>
+                        <strong id="score-percentage">—</strong>
+                    </div>
+
+                </div>
+
+                <p class="field-note">
+                    The assessment total and percentage are separate from
+                    the report quality checks. No grade or performance
+                    classification is automatically assigned.
+                </p>
+
+            </section>
+
+
+            <!-- EXISTING REPORT -->
+
+            <section class="card">
+
+                <div class="section-heading">
+                    <div class="section-number">04</div>
+
+                    <div>
+                        <h3>Existing Monthly Report</h3>
+
+                        <p>
+                            Paste the report written by the teacher.
+                            You do not need to complete separate sections.
+                        </p>
+                    </div>
+                </div>
+
 
                 <div class="form-group">
 
-                    <label for="studentName">
-                        Student Name
+                    <label for="existing-report">
+                        Teacher's Report
                     </label>
+
+                    <textarea
+                        id="existing-report"
+                        rows="10"
+                        placeholder="Paste the student's existing monthly report here..."
+                        required
+                    ></textarea>
+
+                    <div class="textarea-footer">
+                        <span id="word-count">0 words</span>
+
+                        <span>
+                            Recommended structure: two short paragraphs.
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="checkbox-row">
 
                     <input
-                        type="text"
-                        id="studentName"
-                        placeholder="Enter student name"
+                        type="checkbox"
+                        id="include-attendance"
+                        checked
                     >
 
+                    <label for="include-attendance">
+                        Include the verified attendance summary in the
+                        final report when appropriate.
+                    </label>
+
                 </div>
 
 
-                <div class="form-group">
+                <div class="form-actions">
 
-                    <label for="reportMonth">
-                        Reporting Month
-                    </label>
-
-                    <input
-                        type="month"
-                        id="reportMonth"
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                        id="analyse-btn"
                     >
+                        Analyse Report
+                    </button>
+
+                    <button
+                        type="reset"
+                        class="secondary-btn"
+                    >
+                        Clear Form
+                    </button>
 
                 </div>
 
+            </section>
 
-                <div class="form-group">
-
-                    <label for="englishLevel">
-                        English Level
-                    </label>
-
-                    <select id="englishLevel">
-
-                        <option value="">Select level</option>
-
-                        <option>A1</option>
-                        <option>A2</option>
-                        <option>B1</option>
-                        <option>B2</option>
-                        <option>C1</option>
-                        <option>C2</option>
-
-                    </select>
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="language">
-                        Report Language
-                    </label>
-
-                    <select id="language">
-
-                        <option value="en">English (UK)</option>
-                        <option value="pt">Português (Angola)</option>
-
-                    </select>
-
-                </div>
-
-            </div>
-
-
-            <div class="divider"></div>
-
-
-            <div class="section-heading">
-
-                <div>
-                    <span class="step">02</span>
-                    <h3>Student Development</h3>
-                </div>
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="progress">
-                    Progress and Development
-                </label>
-
-                <textarea
-                    id="progress"
-                    placeholder="Describe the student's progress during the month. What has the student developed or improved?"
-                ></textarea>
-
-                <small>
-                    Only include progress that you have observed.
-                </small>
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="strengths">
-                    Strengths
-                </label>
-
-                <textarea
-                    id="strengths"
-                    placeholder="Describe the student's demonstrated strengths, skills and abilities."
-                ></textarea>
-
-            </div>
-
-
-            <div class="divider"></div>
-
-
-            <div class="section-heading">
-
-                <div>
-                    <span class="step">03</span>
-                    <h3>Areas for Development</h3>
-                </div>
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="improvements">
-                    Areas Requiring Improvement
-                </label>
-
-                <textarea
-                    id="improvements"
-                    placeholder="Identify the skills, language areas or difficulties that require further development."
-                ></textarea>
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="recommendations">
-                    Teacher's Recommendations
-                </label>
-
-                <textarea
-                    id="recommendations"
-                    placeholder="What should the student practise or focus on next?"
-                ></textarea>
-
-                <small>
-                    Recommendations must relate to the identified
-                    development needs.
-                </small>
-
-            </div>
-
-
-            <div class="divider"></div>
-
-
-            <div class="section-heading">
-
-                <div>
-                    <span class="step">04</span>
-                    <h3>Additional Observations</h3>
-                </div>
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="additionalNotes">
-                    Additional Teacher Observations
-                </label>
-
-                <textarea
-                    id="additionalNotes"
-                    placeholder="Include any other relevant observations about the student's development."
-                ></textarea>
-
-            </div>
-
-
-            <button
-                type="button"
-                id="analyseButton"
-                class="primary-button"
-            >
-                Analyse and Generate Report
-            </button>
-
-            <p class="privacy-note">
-                Analysis is performed locally in your browser.
-                Your information is not sent to an external AI service.
-            </p>
-
-        </section>
+        </form>
 
 
         <!-- ANALYSIS RESULTS -->
 
-        <section id="results" class="results hidden">
+        <section id="analysis-section" class="results-section hidden">
 
-            <div class="results-header">
+            <div class="results-heading">
 
                 <div>
-                    <span class="eyebrow">ANALYSIS RESULTS</span>
-                    <h2>Report Evaluation</h2>
+                    <span class="eyebrow">REVIEW RESULTS</span>
+
+                    <h2>Report Analysis</h2>
+
+                    <p>
+                        Review the findings before approving the report.
+                    </p>
                 </div>
 
-                <span id="assessmentBadge" class="badge"></span>
+                <div id="analysis-status" class="status-badge">
+                    Analysis complete
+                </div>
 
             </div>
 
 
-            <div class="assessment-card">
+            <div class="result-card">
 
-                <h3 id="assessmentTitle"></h3>
+                <h3>Student Overview</h3>
 
-                <p id="assessmentMessage"></p>
-
-            </div>
-
-
-            <div class="panel">
-
-                <h3>Reporting Checklist</h3>
-
-                <div id="checklist"></div>
+                <div id="student-overview" class="overview-grid"></div>
 
             </div>
 
 
-            <div class="panel">
+            <div class="result-card">
 
-                <h3>Feedback</h3>
+                <h3>Assessment Breakdown</h3>
 
-                <div id="feedback"></div>
-
-            </div>
-
-
-            <div class="panel">
-
-                <h3>Suggestions</h3>
-
-                <div id="suggestions"></div>
+                <div id="score-breakdown" class="breakdown-grid"></div>
 
             </div>
 
 
-            <div class="panel">
+            <div class="result-card">
 
-                <div class="report-heading">
+                <h3>Analysis Findings</h3>
+
+                <p class="result-description">
+                    These are checks based on predefined rules.
+                    They are intended to support teacher review, not
+                    replace professional judgement.
+                </p>
+
+                <div id="findings-list"></div>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <div class="result-title-row">
 
                     <div>
-                        <span class="eyebrow">FINAL DOCUMENT</span>
-                        <h3>Generated Monthly Report</h3>
+                        <h3>Final Report</h3>
+
+                        <p class="result-description">
+                            Review and edit the report before approval.
+                        </p>
                     </div>
 
-                    <span class="editable-label">
-                        EDITABLE
+                    <span id="report-state" class="report-state">
+                        Draft
                     </span>
 
                 </div>
 
 
-                <div class="report-information">
+                <div class="report-editor">
 
-                    <div>
-                        <small>STUDENT</small>
-                        <strong id="outputStudent"></strong>
-                    </div>
-
-                    <div>
-                        <small>REPORTING PERIOD</small>
-                        <strong id="outputMonth"></strong>
-                    </div>
-
-                    <div>
-                        <small>LEVEL</small>
-                        <strong id="outputLevel"></strong>
-                    </div>
+                    <textarea
+                        id="final-report"
+                        rows="10"
+                        placeholder="Your reviewed report will appear here."
+                    ></textarea>
 
                 </div>
-
-
-                <textarea
-                    id="finalReport"
-                    class="final-report"
-                    spellcheck="true"
-                ></textarea>
 
 
                 <div class="report-actions">
 
                     <button
                         type="button"
-                        id="copyButton"
-                        class="secondary-button"
+                        class="primary-btn"
+                        id="copy-report-btn"
                     >
                         Copy Report
                     </button>
 
                     <button
                         type="button"
-                        id="downloadButton"
-                        class="primary-button"
+                        class="secondary-btn"
+                        id="download-report-btn"
                     >
-                        Download Report
+                        Download TXT
                     </button>
 
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="print-report-btn"
+                    >
+                        Print / Save PDF
+                    </button>
+
+                    <button
+                        type="button"
+                        class="approve-btn"
+                        id="approve-report-btn"
+                    >
+                        Approve Report
+                    </button>
+
+                </div>
+
+                <div id="approval-message" class="approval-message hidden">
+                    Report approved.
                 </div>
 
             </div>
 
 
-            <p class="disclaimer">
-                This evaluation follows predefined reporting rules.
-                The teacher remains responsible for verifying the
-                accuracy of the final report.
-            </p>
+            <!-- SAVE REPORT -->
+
+            <div class="result-card">
+
+                <div class="result-title-row">
+
+                    <div>
+                        <h3>Save Report</h3>
+
+                        <p class="result-description">
+                            Save the report in this browser for future
+                            reference.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="save-report-btn"
+                >
+                    Save to Report History
+                </button>
+
+                <p class="field-note">
+                    Saved reports remain on this device and browser.
+                    They are not uploaded or synchronised online.
+                </p>
+
+            </div>
 
         </section>
+
+
+        <!-- REPORT HISTORY -->
+
+        <section class="card history-card">
+
+            <div class="section-heading">
+
+                <div class="section-number">05</div>
+
+                <div>
+                    <h3>Report History</h3>
+                    <p>Find reports previously saved in this browser.</p>
+                </div>
+
+            </div>
+
+
+            <div class="history-search">
+
+                <input
+                    type="search"
+                    id="history-search"
+                    placeholder="Search by student name or month..."
+                >
+
+            </div>
+
+            <div id="history-list"></div>
+
+        </section>
+
 
     </main>
 
 
     <footer>
-
         <p>
-            ACADEMIA POLIGLOTA
-            <span> | </span>
-            STUDENT DEVELOPMENT AND REPORTING
+            ACADEMIA POLIGLOTA · MONTHLY REPORT ASSISTANT
         </p>
 
+        <span>Teacher Review Required</span>
     </footer>
 
 
     <script src="script.js"></script>
 
 </body>
-
 </html>
